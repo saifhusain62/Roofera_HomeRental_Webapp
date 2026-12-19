@@ -26,6 +26,7 @@ export default function Modal({ open, onClose, title, subtitle, children, width 
         >
           <motion.div
             className={`modal-panel ${drawer ? 'drawer-panel' : ''}`}
+            data-lenis-prevent
             style={drawer ? { maxWidth: width } : { width: `min(100%, ${width}px)` }}
             initial={drawer ? { x: '100%' } : { opacity: 0, y: 18, scale: 0.97 }}
             animate={drawer ? { x: 0 } : { opacity: 1, y: 0, scale: 1 }}

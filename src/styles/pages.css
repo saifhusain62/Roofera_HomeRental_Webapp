@@ -708,3 +708,123 @@
   .bld-top { grid-template-columns: 1fr; }
   .popover, .search-drop { width: min(320px, calc(100vw - 32px)); right: -48px; }
 }
+
+/* ───────────────────────── Custom Lenis Scrollbar ───────────────────────── */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+body.is-csb-dragging {
+  user-select: none;
+  cursor: grabbing;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 90;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--forest-700) 0%, var(--lime-400) 100%);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.csb-track {
+  position: fixed;
+  top: 12px;
+  right: 4px;
+  bottom: 12px;
+  width: 12px;
+  z-index: 70;
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0.4;
+  transition: opacity 0.28s var(--ease-out), background 0.2s;
+}
+.csb-track:hover,
+.csb-track.is-active,
+.csb-track.is-dragging {
+  opacity: 1;
+}
+.csb-track:hover,
+.csb-track.is-dragging {
+  background: rgba(22, 63, 54, 0.08);
+}
+.csb-thumb {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  width: 6px;
+  border-radius: 999px;
+  background: var(--forest-700);
+  box-shadow: 0 2px 8px rgba(15, 46, 40, 0.18);
+  transition: width 0.18s var(--ease-out), background 0.2s;
+  will-change: transform;
+  cursor: grab;
+}
+.csb-track:hover .csb-thumb,
+.csb-track.is-dragging .csb-thumb {
+  width: 8px;
+  right: 2px;
+  background: var(--forest-600);
+}
+.csb-track.is-dragging .csb-thumb {
+  background: var(--lime-500);
+  cursor: grabbing;
+}
+
+/* Inner scrollable areas (modals, drawers, tables, popovers) */
+.modal-panel,
+.drawer-panel,
+.data-table-wrap,
+.popover-list,
+.search-drop {
+  scrollbar-width: thin;
+  scrollbar-color: var(--forest-200) transparent;
+}
+.modal-panel::-webkit-scrollbar,
+.drawer-panel::-webkit-scrollbar,
+.data-table-wrap::-webkit-scrollbar,
+.popover-list::-webkit-scrollbar,
+.search-drop::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.modal-panel::-webkit-scrollbar-track,
+.drawer-panel::-webkit-scrollbar-track,
+.data-table-wrap::-webkit-scrollbar-track,
+.popover-list::-webkit-scrollbar-track,
+.search-drop::-webkit-scrollbar-track {
+  background: transparent;
+}
+.modal-panel::-webkit-scrollbar-thumb,
+.drawer-panel::-webkit-scrollbar-thumb,
+.data-table-wrap::-webkit-scrollbar-thumb,
+.popover-list::-webkit-scrollbar-thumb,
+.search-drop::-webkit-scrollbar-thumb {
+  background: var(--forest-200);
+  border-radius: 999px;
+}
+.modal-panel::-webkit-scrollbar-thumb:hover,
+.drawer-panel::-webkit-scrollbar-thumb:hover,
+.data-table-wrap::-webkit-scrollbar-thumb:hover,
+.popover-list::-webkit-scrollbar-thumb:hover,
+.search-drop::-webkit-scrollbar-thumb:hover {
+  background: var(--forest-400);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .csb-track {
+    display: none;
+  }
+}

@@ -147,6 +147,7 @@ export default function Header() {
               {searchFocused && query.trim().length > 0 && (
                 <motion.div
                   className="search-drop"
+                  data-lenis-prevent
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 6 }}
@@ -226,7 +227,7 @@ export default function Header() {
                     <b>Messages</b>
                     <span className="card-sub">{messages.length} threads</span>
                   </div>
-                  <div className="popover-list">
+                  <div className="popover-list" data-lenis-prevent>
                     {messages.map((m) => (
                       <div key={m.id} className="pop-item">
                         <span className={`pop-dot ${m.unread ? '' : 'read'}`} />
@@ -267,7 +268,7 @@ export default function Header() {
                     <b>Notifications</b>
                     <button className="link-btn" onClick={markAllNotificationsRead}>Mark all read</button>
                   </div>
-                  <div className="popover-list">
+                  <div className="popover-list" data-lenis-prevent>
                     {notifications.map((n) => (
                       <button
                         key={n.id}

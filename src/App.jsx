@@ -3,6 +3,7 @@ import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
 import SmoothScroll from './components/SmoothScroll'
 import Header from './components/Header'
 import ToastContainer from './components/ui/Toast'
+import CustomScrollbar from './components/ui/CustomScrollbar'
 import { StoreProvider } from './lib/store'
 import Overview from './pages/Overview'
 import Portfolio from './pages/Portfolio'
@@ -60,6 +61,7 @@ export default function App() {
               </Routes>
             </AnimatePresence>
             <ToastContainer />
+            <CustomScrollbar />
           </div>
         </SmoothScroll>
       </StoreProvider>

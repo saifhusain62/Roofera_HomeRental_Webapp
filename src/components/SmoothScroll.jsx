@@ -13,7 +13,13 @@ export default function SmoothScroll({ children }) {
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReduced) return
-    const l = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true })
+    const l = new Lenis({
+      lerp: 0.085,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.4,
+      smoothWheel: true,
+      autoResize: true,
+    })
     setLenis(l)
     const loop = (t) => {
       l.raf(t)
@@ -23,12 +29,18 @@ export default function SmoothScroll({ children }) {
     return () => {
       cancelAnimationFrame(raf.current)
       l.destroy()
+      setLenis(null)
     }
   }, [])
 
   useEffect(() => {
-    if (lenis) lenis.scrollTo(0, { immediate: true })
-    else window.scrollTo(0, 0)
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true })
+      const id = requestAnimationFrame(() => lenis.resize())
+      return () => cancelAnimationFrame(id)
+    } else {
+      window.scrollTo(0, 0)
+    }
   }, [pathname, lenis])
 
   return <LenisCtx.Provider value={lenis}>{children}</LenisCtx.Provider>
